@@ -65,13 +65,14 @@ class ClaudeSDKBackend(AgentInterface):
                 "claude-agent-sdk is not installed. Install it with: pip install claude-agent-sdk"
             ) from e
 
-        # Check for API key
+        # Note: API key is not required when using Claude Code CLI with a Max plan
+        # The CLI handles authentication automatically
+        # If you need to use an API key, set it via ANTHROPIC_API_KEY environment variable
         api_key = config.api_key or os.getenv("ANTHROPIC_API_KEY")
-        if not api_key:
-            logger.error("No API key provided - check config.api_key or ANTHROPIC_API_KEY environment variable")
-            raise ValueError(
-                "API key required. Set ANTHROPIC_API_KEY environment variable or pass api_key in config"
-            )
+        if api_key:
+            logger.info("API key provided - will be used if required by the backend")
+        else:
+            logger.info("No API key set - using Claude Code CLI authentication (requires Claude Max plan)")
 
         # Store system prompt from additional params
         self._system_prompt = config.additional_params.get("system_prompt") if config.additional_params else None

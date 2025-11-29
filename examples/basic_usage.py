@@ -3,8 +3,8 @@
 This file demonstrates how to use the common agent interface with the Claude SDK backend.
 
 Prerequisites:
-- Set ANTHROPIC_API_KEY environment variable
 - Install the package: pip install -e .
+- Either have a Claude Max plan OR set ANTHROPIC_API_KEY environment variable
 """
 
 import os
@@ -132,11 +132,12 @@ def example_error_handling():
 
 def main():
     """Run all examples."""
-    # Check for API key
+    # Check for API key (optional if you have Claude Max plan)
     if not os.getenv("ANTHROPIC_API_KEY"):
-        print("Error: ANTHROPIC_API_KEY environment variable not set")
-        print("Please set it with: export ANTHROPIC_API_KEY='your-key-here'")
-        return
+        print("Note: ANTHROPIC_API_KEY environment variable not set")
+        print("If you have a Claude Max plan, this is fine - it will use Claude Code CLI authentication")
+        print("Otherwise, set your API key with: export ANTHROPIC_API_KEY='your-key-here'")
+        print()
 
     print("\n" + "=" * 60)
     print("Common Agent - Basic Usage Examples")

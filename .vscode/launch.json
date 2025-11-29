@@ -1,0 +1,112 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug CLI (Interactive)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "common_agent.cli",
+            "args": [],
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            }
+        },
+        {
+            "name": "Debug CLI (Single Query)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "common_agent.cli",
+            "args": [
+                "--query",
+                "What is 2 + 2?"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            }
+        },
+        {
+            "name": "Debug CLI (With Tools)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "common_agent.cli",
+            "args": [
+                "--tools",
+                "Read",
+                "Write",
+                "--permission-mode",
+                "acceptEdits",
+                "--query",
+                "List files in the current directory"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            }
+        },
+        {
+            "name": "Debug CLI (Verbose)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "common_agent.cli",
+            "args": [
+                "--verbose",
+                "--debug",
+                "--query",
+                "Hello!"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            }
+        },
+        {
+            "name": "Debug CLI (Custom Args)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "common_agent.cli",
+            "args": [
+                // Add your custom arguments here
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            }
+        },
+        {
+            "name": "Debug Basic Usage Example",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/examples/basic_usage.py",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            }
+        },
+        {
+            "name": "Debug Current Python File",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            }
+        }
+    ]
+}

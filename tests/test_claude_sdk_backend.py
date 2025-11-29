@@ -2,8 +2,8 @@
 
 Note: These are primarily integration tests that require:
 1. claude-agent-sdk installed
-2. ANTHROPIC_API_KEY environment variable set
-3. Claude Code CLI installed
+2. Claude Code CLI installed
+3. Either Claude Max plan OR ANTHROPIC_API_KEY environment variable set
 
 Most tests are skipped if these requirements are not met.
 """
@@ -22,15 +22,13 @@ try:
 except ImportError:
     BACKEND_AVAILABLE = False
 
-# Check if API key is available
+# Check if API key is available (optional with Claude Max plan)
 HAS_API_KEY = "ANTHROPIC_API_KEY" in os.environ
 
 # Mark for skipping tests if requirements not met
 requires_backend = pytest.mark.skipif(not BACKEND_AVAILABLE, reason="claude-agent-sdk not installed")
-requires_api_key = pytest.mark.skipif(not HAS_API_KEY, reason="ANTHROPIC_API_KEY not set")
-requires_full_setup = pytest.mark.skipif(
-    not (BACKEND_AVAILABLE and HAS_API_KEY), reason="Backend or API key not available"
-)
+# Note: API key is no longer required if you have Claude Max plan
+requires_full_setup = pytest.mark.skipif(not BACKEND_AVAILABLE, reason="Backend not available")
 
 
 class TestClaudeSDKBackendConfig:
@@ -45,20 +43,20 @@ class TestClaudeSDKBackendConfig:
 
     @requires_backend
     def test_initialization_without_api_key(self):
-        """Test initialization fails without API key."""
+        """Test initialization succeeds without API key (uses Claude Code CLI auth)."""
         # Save and remove API key
         api_key = os.environ.pop("ANTHROPIC_API_KEY", None)
 
         try:
             config = AgentConfig()
-            with pytest.raises(ValueError, match="API key required"):
-                ClaudeSDKBackend(config)
+            # Should succeed - will use Claude Code CLI authentication
+            backend = ClaudeSDKBackend(config)
+            assert backend.get_backend_name() == "claude-agent-sdk"
         finally:
             # Restore API key if it existed
             if api_key:
                 os.environ["ANTHROPIC_API_KEY"] = api_key
 
-    @requires_api_key
     @requires_backend
     def test_initialization_with_env_api_key(self):
         """Test initialization with API key from environment."""
@@ -76,7 +74,6 @@ class TestClaudeSDKBackendConfig:
 
         assert backend.get_backend_name() == "claude-agent-sdk"
 
-    @requires_api_key
     @requires_backend
     def test_initialization_with_system_prompt(self):
         """Test initialization with system prompt."""
@@ -85,7 +82,6 @@ class TestClaudeSDKBackendConfig:
 
         assert backend._system_prompt == "You are a helpful assistant"
 
-    @requires_api_key
     @requires_backend
     def test_initialization_with_tools(self):
         """Test initialization with allowed tools."""
@@ -176,7 +172,6 @@ class TestClaudeSDKBackendUnit:
     """Unit tests for ClaudeSDKBackend that don't require API calls."""
 
     @requires_backend
-    @requires_api_key
     def test_get_backend_name(self):
         """Test getting backend name."""
         config = AgentConfig()
@@ -185,7 +180,6 @@ class TestClaudeSDKBackendUnit:
         assert backend.get_backend_name() == "claude-agent-sdk"
 
     @requires_backend
-    @requires_api_key
     def test_create_options_basic(self):
         """Test creating basic options."""
         config = AgentConfig()
@@ -195,7 +189,6 @@ class TestClaudeSDKBackendUnit:
         assert options is not None
 
     @requires_backend
-    @requires_api_key
     def test_create_options_with_system_prompt(self):
         """Test creating options with system prompt."""
         config = AgentConfig(additional_params={"system_prompt": "Test prompt"})
@@ -205,7 +198,6 @@ class TestClaudeSDKBackendUnit:
         assert backend._system_prompt == "Test prompt"
 
     @requires_backend
-    @requires_api_key
     def test_create_options_with_permission_mode(self):
         """Test creating options with permission mode."""
         config = AgentConfig(additional_params={"permission_mode": "acceptEdits"})
@@ -214,7 +206,6 @@ class TestClaudeSDKBackendUnit:
         assert backend.config.additional_params["permission_mode"] == "acceptEdits"
 
     @requires_backend
-    @requires_api_key
     def test_create_options_with_allowed_tools(self):
         """Test creating options with allowed tools."""
         tools = ["Read", "Write", "Bash"]

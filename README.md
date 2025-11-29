@@ -24,7 +24,9 @@ Common Agent provides a clean, abstract interface for working with different AI 
 
 - Python 3.10 or higher
 - Node.js 18+ (for Claude Code CLI)
-- Anthropic API key
+- Either:
+  - Claude Max plan (uses Claude Code CLI authentication automatically), OR
+  - Anthropic API key
 
 ### Install from Source
 
@@ -47,7 +49,13 @@ pre-commit install
 
 ### Environment Setup
 
-Set your Anthropic API key:
+**Option 1: Using Claude Max Plan (Recommended)**
+
+If you have a Claude Max plan, the SDK will automatically use your Claude Code CLI authentication. No additional setup required!
+
+**Option 2: Using Anthropic API Key**
+
+If you don't have a Claude Max plan, set your Anthropic API key:
 
 ```bash
 export ANTHROPIC_API_KEY="your-api-key-here"
